@@ -1,9 +1,17 @@
 /**
- * 2026-2027 台灣年終獎金扣繳 5%・二代健保 2.11%（4 倍投保額）
+ * 台灣年終獎金扣繳 5%・二代健保 2.11%（4 倍投保額）
  * ＋ 勞基法特休天數、未休折現與離職預告期運算引擎
  */
 
-export const TAX_THRESHOLD_BONUS = 88501; // 2025/2026/2027 非每月給付薪資預扣 5% 起扣點
+// 依實際給付年度的薪資所得扣繳稅額表，取配偶及受扶養親屬 0 人欄的起扣點。
+export const BONUS_TAX_THRESHOLDS = Object.freeze({
+  2025: 88501,
+  2026: 90501,
+  2027: 90501
+});
+export const DEFAULT_PAYMENT_YEAR = 2027;
+// 保留舊版匯出名稱，只代表預設年度。
+export const TAX_THRESHOLD_BONUS = BONUS_TAX_THRESHOLDS[DEFAULT_PAYMENT_YEAR];
 export const TAX_RATE_BONUS = 0.05;
 export const NHI_RATE = 0.0211;
 export const NHI_SINGLE_CAP = 10000000;
@@ -11,19 +19,25 @@ export const NHI_SINGLE_CAP = 10000000;
 /**
  * 計算台灣年終獎金（非每月給付薪資）預扣 5% 所得稅與 2.11% 二代健保補充保費。
  * 規則：
- * 1. 單次給付 >= NT$88,501 預扣 5% 所得稅（明年 5 月報稅多退少補）；未達則免預扣。
+ * 1. 境內居住者單次給付達該年度起扣點，按整筆金額預扣 5% 所得稅。
  * 2. 同投保單位全年度累計獎金超過「投保金額 × 4 倍」之超出部分，課 2.11% 二代健保補充保費（單筆上限 1,000 萬）。
  */
 export function calcYearEndBonus({
+  paymentYear = DEFAULT_PAYMENT_YEAR,
   bonusAmount = 0,
   insuredSalary = 45800,
   priorYearBonuses = 0
 } = {}) {
+  const year = Number(paymentYear);
+  const taxThreshold = BONUS_TAX_THRESHOLDS[year];
+  if (!Number.isInteger(year) || taxThreshold === undefined) {
+    throw new RangeError('查無該發放年度的年終獎金起扣點');
+  }
   const bonus = Math.max(0, Number(bonusAmount) || 0);
   const insured = Math.max(0, Number(insuredSalary) || 0);
   const prior = Math.max(0, Number(priorYearBonuses) || 0);
 
-  const withholdingTax = bonus >= TAX_THRESHOLD_BONUS ? Math.floor(bonus * TAX_RATE_BONUS) : 0;
+  const withholdingTax = bonus >= taxThreshold ? Math.floor(bonus * TAX_RATE_BONUS) : 0;
 
   const threshold4x = insured * 4;
   const cumulativeBonus = prior + bonus;
@@ -36,6 +50,8 @@ export function calcYearEndBonus({
   const netBonus = Math.max(0, bonus - totalDeduction);
 
   return {
+    paymentYear: year,
+    taxThreshold,
     bonus,
     insuredSalary: insured,
     priorYearBonuses: prior,
