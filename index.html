@@ -49,7 +49,7 @@
         "name": "領完年終離職，沒休完的特休怎麼折算成現金？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "依勞基法第 38 條與施行細則，離職時未休畢之特別休假雇主應發給工資，實務上常以「月薪 ÷ 30 × 未休天數」換算折現金額。"
+          "text": "月薪制全時勞工在契約終止時，本年度未休特休工資以終止前最近一個月正常工作時間所得工資除以 30，再乘未休日數。遞延的特休應另按原年度標準計算。"
         }
       }
     ]
@@ -150,6 +150,7 @@
       box-shadow: 0 1px 3px rgba(15,23,42,0.04);
       margin-bottom: 16px;
     }
+    .card, select { min-width: 0; }
     .card h2 { margin: 0 0 12px; font-size: 17px; }
     label.field { display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin: 12px 0 5px; }
     input[type="number"], input[type="date"], select {
@@ -318,35 +319,51 @@
     <!-- Panel 2: Resign Leave Cash-Out & Notice Date -->
     <section id="panelResign" class="grid hidden">
       <div class="card">
-        <h2>1. 輸入月薪、年資與預計最後在職日</h2>
-        <label class="field" for="salaryInput">目前每月薪資總額（NT$）</label>
-        <input type="number" id="salaryInput" min="0" step="1000" value="50000" />
+        <h2>1. 輸入薪資、年資與最後在職日</h2>
+        <div class="hint">適用全時月薪制、不定期契約的一般自請離職，採到職週年制試算。</div>
+        <label class="field" for="salaryInput">離職前最近一個月正常工作時間所得工資（不含加班費，NT$）</label>
+        <input type="number" id="salaryInput" min="0" step="1" required value="50000" />
 
-        <label class="field" for="tenureSelect">目前在職年資（決定法定特休與離職預告期）</label>
+        <label class="field" for="tenureSelect">在同一雇主的連續工作年資</label>
         <select id="tenureSelect">
-          <option value="2">未滿 3 個月（試用／新人期）</option>
+          <option value="2">未滿 3 個月（預告日數無明文規定）</option>
+          <option value="3">滿 3 個月～未滿 6 個月（0 天特休／10 天預告）</option>
           <option value="6">滿 6 個月～未滿 1 年（3 天特休／10 天預告）</option>
           <option value="18" selected>滿 1 年～未滿 2 年（7 天特休／20 天預告）</option>
           <option value="30">滿 2 年～未滿 3 年（10 天特休／20 天預告）</option>
           <option value="42">滿 3 年～未滿 5 年（14 天特休／30 天預告）</option>
           <option value="72">滿 5 年～未滿 10 年（15 天特休／30 天預告）</option>
-          <option value="120">滿 10 年（16 天特休／30 天預告）</option>
-          <option value="180">滿 15 年（21 天特休／30 天預告）</option>
+          <option value="120">滿 10 年～未滿 11 年（16 天特休／30 天預告）</option>
+          <option value="132">滿 11 年～未滿 12 年（17 天特休／30 天預告）</option>
+          <option value="144">滿 12 年～未滿 13 年（18 天特休／30 天預告）</option>
+          <option value="156">滿 13 年～未滿 14 年（19 天特休／30 天預告）</option>
+          <option value="168">滿 14 年～未滿 15 年（20 天特休／30 天預告）</option>
+          <option value="180">滿 15 年～未滿 16 年（21 天特休／30 天預告）</option>
+          <option value="192">滿 16 年～未滿 17 年（22 天特休／30 天預告）</option>
+          <option value="204">滿 17 年～未滿 18 年（23 天特休／30 天預告）</option>
+          <option value="216">滿 18 年～未滿 19 年（24 天特休／30 天預告）</option>
+          <option value="228">滿 19 年～未滿 20 年（25 天特休／30 天預告）</option>
+          <option value="240">滿 20 年～未滿 21 年（26 天特休／30 天預告）</option>
+          <option value="252">滿 21 年～未滿 22 年（27 天特休／30 天預告）</option>
+          <option value="264">滿 22 年～未滿 23 年（28 天特休／30 天預告）</option>
+          <option value="276">滿 23 年～未滿 24 年（29 天特休／30 天預告）</option>
+          <option value="288">滿 24 年以上（30 天特休／30 天預告）</option>
         </select>
 
-        <label class="field" for="unusedDaysInput">目前剩餘未休特休天數（可自行調整）</label>
-        <input type="number" id="unusedDaysInput" min="0" max="60" step="0.5" value="7" />
+        <label class="field" for="unusedDaysInput">本年度尚未休的特休天數（請填實際餘額）</label>
+        <input type="number" id="unusedDaysInput" min="0" max="7" required step="any" value="7" />
+        <div class="hint">切換年資時預填該級距的法定日數。上年度遞延天數請另依原年度工資計算。</div>
 
         <label class="field" for="lastWorkDateInput">預計最後在職日（離職生效前一天）</label>
         <input type="date" id="lastWorkDateInput" value="2027-02-26" />
-        <div class="hint">建議把最後在職日押在「年終獎金確認入帳日之後」，避免被公司以在職條款扣發！</div>
+        <div class="hint">預告期按日曆天計算。若跨年資級距或另有約定，請先與人資核對。</div>
       </div>
 
       <div class="card">
         <h2>2. 特休折現與最晚提離職日結果</h2>
         <div class="stats">
           <div class="stat highlight">
-            <div class="k">特休未休折現金額（月薪 ÷ 30 × 未休天數）</div>
+            <div class="k">本年度未休特休工資（正常工時月薪 ÷ 30 × 未休天數）</div>
             <div class="v" id="outLeaveCash">NT$11,667</div>
           </div>
           <div class="stat">
@@ -362,7 +379,7 @@
             <div class="v blue" id="outStatDays">7 天</div>
           </div>
           <div class="stat">
-            <div class="k">換算一日折現工資</div>
+            <div class="k">一日工資約數（折現時保留小數再計算）</div>
             <div class="v" id="outDailyWage">NT$1,667</div>
           </div>
         </div>
@@ -396,7 +413,8 @@
         </div>
         <div class="faq-item">
           <h3>3. 離職預告期 10／20／30 天含假日嗎？</h3>
-          <p>包含週末與國定假日，是以「<strong>日曆天</strong>」計算！提出書面離職（Email 或公司系統留紀錄）的隔日起算，且特休未休完依法可折現或協商休完。</p>
+          <p>一般不定期契約依<a href="https://www.mol.gov.tw/1607/28690/2282/2326/2288/82262/post">日曆天計算</a>，通知次日起算，含例假日。<a href="https://www.mol.gov.tw/1607/28690/2282/2326/2288/82259/post">年資未滿 3 個月</a>的預告期間法律未明定，請檢查雙方事前約定。建議保留通知紀錄。</p>
+          <p><a href="https://laws.mol.gov.tw/FLAW/FLAWDOC01.aspx?flno=38&id=FL014930">法定特休</a>滿 10 年為 16 天，之後每滿 1 年增加 1 天，最多 30 天。契約終止時未休的特休應<a href="https://www.mol.gov.tw/1607/28690/2282/2284/2290/7171/">發給工資</a>。</p>
         </div>
       </div>
     </section>
@@ -459,21 +477,29 @@
     }
 
     function updateResign() {
+      const months = Number($('tenureSelect').value);
+      $('unusedDaysInput').max = String(getStatutoryAnnualLeaveDays(months));
+      const validPay = $('salaryInput').validity.valid && $('unusedDaysInput').validity.valid;
       const pkg = calcResignPackage({
         monthlySalary: Number($('salaryInput').value) || 0,
-        tenureMonths: Number($('tenureSelect').value) || 0,
+        tenureMonths: months,
         unusedLeaveDays: Number($('unusedDaysInput').value) || 0,
         lastWorkDateIso: $('lastWorkDateInput').value
       });
-      $('outLeaveCash').textContent = fmt(pkg.unusedLeaveCash);
-      $('outNoticeDays').textContent = pkg.noticeDays === 0 ? '0 天（無強制預告）' : `${pkg.noticeDays} 天前`;
-      $('outLatestDate').textContent = pkg.latestNoticeDateIso || '請選擇日期';
+      $('outLeaveCash').textContent = validPay ? fmt(pkg.unusedLeaveCash) : '—';
+      $('outNoticeDays').textContent = pkg.noticeDays === 0 ? '法無明定' : `${pkg.noticeDays} 天前`;
+      $('outLatestDate').textContent = pkg.noticeDays === 0 ? '請核對約定' : (pkg.latestNoticeDateIso || '請選擇日期');
       $('outStatDays').textContent = `${pkg.statutoryLeaveDays} 天`;
-      $('outDailyWage').textContent = fmt(pkg.dailyWage);
+      $('outDailyWage').textContent = $('salaryInput').validity.valid ? fmt(pkg.dailyWage) : '—';
 
-      $('resignInsight').textContent = pkg.noticeDays === 0
-        ? `💡 年資未滿 3 個月，依法不需提前預告即可提離職；但建議仍保留書面交接紀錄並確認年終與特休結算。`
-        : `💡 若預計最後在職日為 ${pkg.lastWorkDateIso}，依法需提前 ${pkg.noticeDays} 日曆天（最晚於 ${pkg.latestNoticeDateIso} 當天）以書面（Email／公司系統）提出離職申請；剩餘 ${pkg.unusedLeaveDays} 天未休特休折現約 ${fmt(pkg.unusedLeaveCash)}。`;
+      const notice = pkg.noticeDays === 0
+        ? '年資未滿 3 個月，法律未明定預告日數，請確認有無合理的事前約定。'
+        : pkg.latestNoticeDateIso
+          ? `最後在職日為 ${pkg.lastWorkDateIso}，預告期 ${pkg.noticeDays} 個日曆天，最晚應於 ${pkg.latestNoticeDateIso} 通知雇主。`
+          : '請選擇最後在職日以推算預告日期。';
+      const payout = validPay ? `本年度未休 ${pkg.unusedLeaveDays} 天，折現約 ${fmt(pkg.unusedLeaveCash)}。`
+        : `請填寫正常工時月薪及 0 至 ${pkg.statutoryLeaveDays} 天的本年度未休餘額。`;
+      $('resignInsight').textContent = '💡 ' + notice + ' ' + payout;
     }
 
     $('tenureSelect').addEventListener('change', () => {
