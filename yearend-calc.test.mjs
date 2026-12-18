@@ -17,7 +17,31 @@ test('calcYearEndBonus handles below-threshold bonus with 0 tax and 0 NHI', () =
   assert.equal(res.remainingFreeAllowance, 93200);
 });
 
-test('calcYearEndBonus applies 5% tax >= 88501 and 2.11% NHI only on excess above 4x insured salary', () => {
+for (const [paymentYear, threshold] of [[2025, 88501], [2026, 90501], [2027, 90501]]) {
+  test(`bonus withholding follows the actual payment year ${paymentYear}`, () => {
+    for (const amount of [88500, 88501, 90000, threshold - 1, threshold, threshold + 1, 100000]) {
+      const result = calcYearEndBonus({ paymentYear, bonusAmount: amount });
+      const expected = amount < threshold ? 0 : Math.floor(amount / 20);
+      assert.equal(result.withholdingTax, expected, `payment of ${amount}`);
+      assert.equal(result.netBonus, amount - expected);
+      assert.equal(result.taxThreshold, threshold);
+    }
+  });
+}
+
+test('a 90,000 bonus has no withholding by default, even when NHI applies', () => {
+  const result = calcYearEndBonus({ bonusAmount: 90000, insuredSalary: 40000, priorYearBonuses: 120000 });
+  assert.equal(result.withholdingTax, 0);
+  assert.equal(result.taxableNhiBase, 50000);
+  assert.equal(result.nhiFee, 1055);
+  assert.equal(result.netBonus, 88945);
+});
+
+test('an unpublished year cannot silently reuse an old threshold', () => {
+  assert.throws(() => calcYearEndBonus({ paymentYear: 2028, bonusAmount: 90000 }), RangeError);
+});
+
+test('calcYearEndBonus applies 5% to the whole payment and 2.11% NHI only on excess above 4x insured salary', () => {
   const res = calcYearEndBonus({ bonusAmount: 200000, insuredSalary: 45800, priorYearBonuses: 20000 });
   // threshold4x = 183,200; cumulative = 220,000; taxable excess = 36,800
   assert.equal(res.withholdingTax, 10000);
