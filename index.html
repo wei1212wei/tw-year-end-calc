@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
   <title>2027 台灣年終獎金扣繳 5%・二代健保 2.11%＋離職特休折現與預告期計算機</title>
-  <meta name="description" content="按實際發放年度試算台灣年終獎金實領金額。2026、2027 年單次給付達 90,501 元，按整筆預扣 5% 所得稅。另估算二代健保補充保費、特休折現與離職預告日，資料只在本機計算。" />
+  <meta name="description" content="免費純本機計算機：一秒試算 2026–2027 台灣年終獎金預扣 5% 所得稅（88,501 起扣）、超過投保金額 4 倍之 2.11% 二代健保補充保費，以及領完年終離職必算的特休未休折現金額與法定離職預告期最晚提報日。" />
   <link rel="canonical" href="https://wei1212wei.github.io/tw-year-end-calc/" />
   <meta property="og:title" content="2027 台灣年終獎金扣繳 5%・二代健保＋離職特休折現計算機（免費免註冊）" />
   <meta property="og:description" content="輸入年終與投保級距一秒算實領！同場加映勞基法特休未休換現金＋最晚提離職日期反推，資料 100% 本機運算不上傳。" />
@@ -30,10 +30,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "年終獎金領多少要預扣 5%？報稅時會退回嗎？",
+        "name": "年終獎金領多少會被預扣 5% 所得稅？會被沒收嗎？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "境內居住者的非每月給付獎金按實際發放年度判斷。2025 年起扣點為 88,501 元，2026、2027 年均為 90,501 元。單次給付達起扣點即按整筆預扣 5%。預扣稅額可在申報時抵繳，是否退稅視全年結算而定。"
+          "text": "依台灣薪資所得扣繳規定，單次發放年終或三節獎金達 NT$88,501 以上，公司需先預扣 5% 所得稅；未達 NT$88,501 則免預扣。預扣的 5% 不會被沒收，隔年 5 月申報個人綜合所得稅時會計入已繳稅額多退少補。"
         }
       },
       {
@@ -41,7 +41,7 @@
         "name": "年終獎金的 2.11% 二代健保補充保費是整筆都要扣嗎？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "同一投保單位在該年度累計發放的獎金，超過發放當月投保金額 4 倍的部分按 2.11% 計收。若先前獎金已達門檻，本次獎金可能全額計費，單次計費基數上限為 1,000 萬元。"
+          "text": "不是！只有同一投保單位「全年度累計獎金」超過「當月健保投保金額 × 4 倍」的「超出部分」才需課徵 2.11% 二代健保補充保費，並非整筆年終全額扣繳。"
         }
       },
       {
@@ -49,7 +49,7 @@
         "name": "領完年終離職，沒休完的特休怎麼折算成現金？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "月薪制全時勞工在契約終止時，本年度未休特休工資以終止前最近一個月正常工作時間所得工資除以 30，再乘未休日數。遞延的特休應另按原年度標準計算。"
+          "text": "依勞基法第 38 條與施行細則，離職時未休畢之特別休假雇主應發給工資，實務上常以「月薪 ÷ 30 × 未休天數」換算折現金額。"
         }
       }
     ]
@@ -150,7 +150,6 @@
       box-shadow: 0 1px 3px rgba(15,23,42,0.04);
       margin-bottom: 16px;
     }
-    .card, select { min-width: 0; }
     .card h2 { margin: 0 0 12px; font-size: 17px; }
     label.field { display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin: 12px 0 5px; }
     input[type="number"], input[type="date"], select {
@@ -240,13 +239,14 @@
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <strong>台灣職場與接案免費工具系列</strong>
+      <strong>台灣上班族本機免費工具箱 · 25 款零上傳工具</strong>
       <nav aria-label="工具導覽">
-        <a href="https://wei1212wei.github.io/">🏠 工具總入口</a>
-        <a href="https://wei1212wei.github.io/tw-year-end-calc/" class="active">🧧 年終扣繳／離職特休</a>
-        <a href="https://wei1212wei.github.io/tw-id-watermark/">🛡️ 證件防盜浮水印</a>
-        <a href="https://wei1212wei.github.io/tw-labor-receipt/">📄 勞務報酬單 PDF</a>
-        <a href="https://wei1212wei.github.io/tw-freelance-calc/">🧮 接案扣繳計算機</a>
+        <a href="https://wei1212wei.github.io/?lang=zh">🏠 全部 25 款工具</a>
+        <a href="https://wei1212wei.github.io/tw-year-end-calc/" class="active">🧧 年終與特休</a>
+        <a href="https://wei1212wei.github.io/tw-severance-calc/">📋 資遣費＆失業給付</a>
+        <a href="https://wei1212wei.github.io/tw-salary-calc/">💵 薪資＆加班費</a>
+        <a href="https://wei1212wei.github.io/tw-rent-electricity-calc/">⚡ 租屋電費＆省稅</a>
+        <a href="https://wei1212wei.github.io/tw-id-watermark/">🛡️ 證件浮水印</a>
       </nav>
     </div>
   </div>
@@ -257,7 +257,7 @@
       <p>領年終前先算清楚實際進帳多少！一次算完 5% 預扣稅、4 倍投保額二代健保差額，以及領完年終轉職必看的「特休換現金＋最晚提離職日」。</p>
       <div class="badges">
         <span class="badge">🔒 純本機計算・薪資絕不上傳</span>
-        <span class="badge" id="thresholdBadge">🧧 依發放年度判斷起扣點</span>
+        <span class="badge">🧧 2026–2027 88,501 起扣標準</span>
         <span class="badge">🚪 勞基法特休與預告期自動反推</span>
       </div>
     </header>
@@ -271,21 +271,17 @@
     <section id="panelBonus" class="grid">
       <div class="card">
         <h2>1. 輸入本次年終與健保投保資料</h2>
-        <label class="field" for="paymentYearInput">獎金實際發放年度</label>
-        <select id="paymentYearInput"></select>
-        <div class="hint">例如 2026 年的年終獎金在 2027 年 1 月發放，請選 2027 年。</div>
-
         <label class="field" for="bonusInput">本次領取年終獎金金額（NT$）</label>
-        <input type="number" id="bonusInput" min="0" step="1" value="150000" />
-        <div class="hint" id="taxRule">適用於中華民國境內居住者的非每月給付獎金。</div>
+        <input type="number" id="bonusInput" min="0" step="1000" value="150000" />
+        <div class="hint">單次發放 ≥ NT$88,501 須預扣 5% 所得稅（明年 5 月報稅多退少補）。</div>
 
-        <label class="field" for="insuredInput">發放當月健保投保金額（NT$）</label>
+        <label class="field" for="insuredInput">目前健保月投保金額（NT$）</label>
         <input type="number" id="insuredInput" min="0" step="100" value="45800" />
         <div class="hint">可看薪資單或健保快易通 APP；常用級距如 36,300、40,100、45,800、53,000、60,800。</div>
 
-        <label class="field" for="priorBonusInput">同一投保單位在該年度先前已發的獎金總額（NT$）</label>
-        <input type="number" id="priorBonusInput" min="0" step="1" value="40000" />
-        <div class="hint">請填同一曆年已領的三節、績效等獎金，不含本次年終。若當年尚未領過，請填 0。</div>
+        <label class="field" for="priorBonusInput">今年度先前已領獎金總額（NT$，如端午／中秋／績效）</label>
+        <input type="number" id="priorBonusInput" min="0" step="1000" value="40000" />
+        <div class="hint">健保署按「同一公司全年度累計獎金」超過「投保金額 × 4 倍」之超出部分課 2.11%。</div>
       </div>
 
       <div class="card">
@@ -296,7 +292,7 @@
             <div class="v" id="outNetBonus">NT$142,357</div>
           </div>
           <div class="stat">
-            <div class="k">預扣所得稅（5%）</div>
+            <div class="k">預扣 5% 所得稅（≥88,501 起扣）</div>
             <div class="v red" id="outTax">NT$7,500</div>
           </div>
           <div class="stat">
@@ -319,51 +315,35 @@
     <!-- Panel 2: Resign Leave Cash-Out & Notice Date -->
     <section id="panelResign" class="grid hidden">
       <div class="card">
-        <h2>1. 輸入薪資、年資與最後在職日</h2>
-        <div class="hint">適用全時月薪制、不定期契約的一般自請離職，採到職週年制試算。</div>
-        <label class="field" for="salaryInput">離職前最近一個月正常工作時間所得工資（不含加班費，NT$）</label>
-        <input type="number" id="salaryInput" min="0" step="1" required value="50000" />
+        <h2>1. 輸入月薪、年資與預計最後在職日</h2>
+        <label class="field" for="salaryInput">目前每月薪資總額（NT$）</label>
+        <input type="number" id="salaryInput" min="0" step="1000" value="50000" />
 
-        <label class="field" for="tenureSelect">在同一雇主的連續工作年資</label>
+        <label class="field" for="tenureSelect">目前在職年資（決定法定特休與離職預告期）</label>
         <select id="tenureSelect">
-          <option value="2">未滿 3 個月（預告日數無明文規定）</option>
-          <option value="3">滿 3 個月～未滿 6 個月（0 天特休／10 天預告）</option>
+          <option value="2">未滿 3 個月（試用／新人期）</option>
           <option value="6">滿 6 個月～未滿 1 年（3 天特休／10 天預告）</option>
           <option value="18" selected>滿 1 年～未滿 2 年（7 天特休／20 天預告）</option>
           <option value="30">滿 2 年～未滿 3 年（10 天特休／20 天預告）</option>
           <option value="42">滿 3 年～未滿 5 年（14 天特休／30 天預告）</option>
           <option value="72">滿 5 年～未滿 10 年（15 天特休／30 天預告）</option>
-          <option value="120">滿 10 年～未滿 11 年（16 天特休／30 天預告）</option>
-          <option value="132">滿 11 年～未滿 12 年（17 天特休／30 天預告）</option>
-          <option value="144">滿 12 年～未滿 13 年（18 天特休／30 天預告）</option>
-          <option value="156">滿 13 年～未滿 14 年（19 天特休／30 天預告）</option>
-          <option value="168">滿 14 年～未滿 15 年（20 天特休／30 天預告）</option>
-          <option value="180">滿 15 年～未滿 16 年（21 天特休／30 天預告）</option>
-          <option value="192">滿 16 年～未滿 17 年（22 天特休／30 天預告）</option>
-          <option value="204">滿 17 年～未滿 18 年（23 天特休／30 天預告）</option>
-          <option value="216">滿 18 年～未滿 19 年（24 天特休／30 天預告）</option>
-          <option value="228">滿 19 年～未滿 20 年（25 天特休／30 天預告）</option>
-          <option value="240">滿 20 年～未滿 21 年（26 天特休／30 天預告）</option>
-          <option value="252">滿 21 年～未滿 22 年（27 天特休／30 天預告）</option>
-          <option value="264">滿 22 年～未滿 23 年（28 天特休／30 天預告）</option>
-          <option value="276">滿 23 年～未滿 24 年（29 天特休／30 天預告）</option>
-          <option value="288">滿 24 年以上（30 天特休／30 天預告）</option>
+          <option value="120">滿 10 年（16 天特休／30 天預告）</option>
+          <option value="180">滿 15 年（21 天特休／30 天預告）</option>
         </select>
 
-        <label class="field" for="unusedDaysInput">本年度尚未休的特休天數（請填實際餘額）</label>
-        <input type="number" id="unusedDaysInput" min="0" max="7" required step="any" value="7" />
-        <div class="hint">切換年資時預填該級距的法定日數。上年度遞延天數請另依原年度工資計算。</div>
+        <label class="field" for="unusedDaysInput">目前剩餘未休特休天數（可自行調整）</label>
+        <input type="number" id="unusedDaysInput" min="0" max="60" step="0.5" value="7" />
 
         <label class="field" for="lastWorkDateInput">預計最後在職日（離職生效前一天）</label>
         <input type="date" id="lastWorkDateInput" value="2027-02-26" />
-        <div class="hint">預告期按日曆天計算。若跨年資級距或另有約定，請先與人資核對。</div>
+        <div class="hint">建議把最後在職日押在「年終獎金確認入帳日之後」，避免被公司以在職條款扣發！</div>
       </div>
 
       <div class="card">
         <h2>2. 特休折現與最晚提離職日結果</h2>
         <div class="stats">
           <div class="stat highlight">
-            <div class="k">本年度未休特休工資（正常工時月薪 ÷ 30 × 未休天數）</div>
+            <div class="k">特休未休折現金額（月薪 ÷ 30 × 未休天數）</div>
             <div class="v" id="outLeaveCash">NT$11,667</div>
           </div>
           <div class="stat">
@@ -379,7 +359,7 @@
             <div class="v blue" id="outStatDays">7 天</div>
           </div>
           <div class="stat">
-            <div class="k">一日工資約數（折現時保留小數再計算）</div>
+            <div class="k">換算一日折現工資</div>
             <div class="v" id="outDailyWage">NT$1,667</div>
           </div>
         </div>
@@ -404,23 +384,22 @@
       <h2>2027 年終獎金扣稅與離職常見問題</h2>
       <div class="faq-grid">
         <div class="faq-item">
-          <h3>1. 年終獎金領多少要預扣 5%？報稅時會退回嗎？</h3>
-          <p>境內居住者的非每月給付獎金，單次達起扣點就按整筆預扣 5%。<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/innotative-tax-e-reference/withheld/regulation/Prj8q2V">2025 年</a>起扣點為 88,501 元，<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1d6facbaae674fb7b1e15161df56768e">2026 年</a>與<a href="https://www.dot.gov.tw/singlehtml/ch_313?cntId=e0b58bf8365b46069b38672f16e99d41">2027 年</a>均為 90,501 元。未達起扣點仍要計入發放年度的薪資所得。已預扣的稅款可在申報時抵繳，是否退稅視全年結算而定。</p>
+          <h3>1. 預扣的 5% 年終所得稅拿得回來嗎？</h3>
+          <p>可以！它只是公司先替國稅局代扣的預繳稅額，隔年 5 月報稅時系統會自動扣除，若您適用 5% 以下或退稅區間，多扣的錢會直接退回帳戶。</p>
         </div>
         <div class="faq-item">
           <h3>2. 為什麼同事年終一樣，我被扣二代健保他沒被扣？</h3>
-          <p>同一投保單位在該年度累計發放的獎金，超過<strong>發放當月健保投保金額 4 倍</strong>的部分按 2.11% 計收。若先前獎金已達門檻，本次獎金可能全額計費，<a href="https://www.nhi.gov.tw/ch/cp-3283-34642-2589-1.html">單次計費基數上限為 1,000 萬元</a>。</p>
+          <p>二代健保門檻是「<strong>個人投保金額 × 4 倍</strong>」且計算「<strong>全年累計獎金</strong>」。若投保級距較低、或年中已領過三節／績效獎金，就較容易跨過 4 倍門檻，但只針對超出部分扣 2.11%。</p>
         </div>
         <div class="faq-item">
           <h3>3. 離職預告期 10／20／30 天含假日嗎？</h3>
-          <p>一般不定期契約依<a href="https://www.mol.gov.tw/1607/28690/2282/2326/2288/82262/post">日曆天計算</a>，通知次日起算，含例假日。<a href="https://www.mol.gov.tw/1607/28690/2282/2326/2288/82259/post">年資未滿 3 個月</a>的預告期間法律未明定，請檢查雙方事前約定。建議保留通知紀錄。</p>
-          <p><a href="https://laws.mol.gov.tw/FLAW/FLAWDOC01.aspx?flno=38&id=FL014930">法定特休</a>滿 10 年為 16 天，之後每滿 1 年增加 1 天，最多 30 天。契約終止時未休的特休應<a href="https://www.mol.gov.tw/1607/28690/2282/2284/2290/7171/">發給工資</a>。</p>
+          <p>包含週末與國定假日，是以「<strong>日曆天</strong>」計算！提出書面離職（Email 或公司系統留紀錄）的隔日起算，且特休未休完依法可折現或協商休完。</p>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>※ 本工具依台灣境內居住者的非每月給付薪資扣繳規定、健保與勞基法通則估算。實際扣款與折現請以薪資明細及主管機關最新公告為準。</span>
+      <span>※ 本工具依 2026–2027 台灣所得稅法、健保法與勞基法通則估算，實際撥款與折現以貴司人資／會計核發及主管機關最新公告為準。</span>
       <div>
         <a href="https://wei1212wei.github.io/">全部台灣免費工具總入口</a> ·
         <a href="https://github.com/wei1212wei/tw-year-end-calc" target="_blank" rel="noopener">GitHub 開源原始碼</a>
@@ -430,32 +409,20 @@
 
   <script type="module">
     import {
-      BONUS_TAX_THRESHOLDS,
-      DEFAULT_PAYMENT_YEAR,
       calcYearEndBonus,
       getStatutoryAnnualLeaveDays,
       calcResignPackage
-    } from './yearend-calc.js?v=deec6db6';
+    } from './yearend-calc.js';
 
     const $ = (id) => document.getElementById(id);
     const fmt = (n) => 'NT$' + Math.round(n).toLocaleString('zh-TW');
 
-    const paymentYearInput = $('paymentYearInput');
-    for (const year of Object.keys(BONUS_TAX_THRESHOLDS).reverse()) {
-      paymentYearInput.add(new Option(`${year} 年（民國 ${Number(year) - 1911} 年）`, year));
-    }
-    paymentYearInput.value = String(DEFAULT_PAYMENT_YEAR);
-
     function updateBonus() {
       const res = calcYearEndBonus({
-        paymentYear: Number(paymentYearInput.value),
         bonusAmount: Number($('bonusInput').value) || 0,
         insuredSalary: Number($('insuredInput').value) || 0,
         priorYearBonuses: Number($('priorBonusInput').value) || 0
       });
-      const threshold = fmt(res.taxThreshold);
-      $('thresholdBadge').textContent = `🧧 ${res.paymentYear} 年 ${threshold} 起扣`;
-      $('taxRule').textContent = `境內居住者的非每月給付獎金，單次達 ${threshold} 即按整筆預扣 5%。`;
       $('outNetBonus').textContent = fmt(res.netBonus);
       $('outTax').textContent = fmt(res.withholdingTax);
       $('outNhi').textContent = fmt(res.nhiFee);
@@ -464,42 +431,34 @@
 
       const tips = [];
       if (res.withholdingTax > 0) {
-        tips.push(`${res.paymentYear} 年發放的這筆獎金已達 ${threshold}，按整筆預扣 5%（${fmt(res.withholdingTax)}）。${res.paymentYear + 1} 年申報時可抵繳，是否退稅視全年結算而定。`);
+        tips.push(`本次年終已達 NT$88,501，依規定先預扣 5%（${fmt(res.withholdingTax)}），明年 5 月報稅可多退少補。`);
       } else {
-        tips.push(`本次獎金未達 ${res.paymentYear} 年起扣點 ${threshold}，免預扣 5% 所得稅，仍須計入 ${res.paymentYear} 年度薪資所得。`);
+        tips.push(`本次年終未達 NT$88,501 起扣點，免預扣 5% 所得稅（明年仍須併入年度薪資所得申報）。`);
       }
-      if (res.taxableNhiBase > 0) {
-        tips.push(`該年度累計獎金 ${fmt(res.cumulativeBonus)} 已超過 4 倍投保金額 ${fmt(res.threshold4x)}。本次按 ${fmt(res.taxableNhiBase)} 計收 2.11% 健保補充保費，約 ${fmt(res.nhiFee)}。`);
+      if (res.nhiFee > 0) {
+        tips.push(`全年度累計獎金 ${fmt(res.cumulativeBonus)} 超過 4 倍投保額（${fmt(res.threshold4x)}），僅針對超出差額 ${fmt(res.taxableNhiBase)} 扣繳 2.11% 二代健保（${fmt(res.nhiFee)}），並非整筆扣繳。`);
       } else {
-        tips.push(`該年度累計獎金 ${fmt(res.cumulativeBonus)} 未超過 4 倍投保金額 ${fmt(res.threshold4x)}，免扣健保補充保費，距門檻還有 ${fmt(res.remainingFreeAllowance)}。`);
+        tips.push(`全年度累計獎金 ${fmt(res.cumulativeBonus)} 尚未超過 4 倍投保額（${fmt(res.threshold4x)}），免扣 2.11% 二代健保！還剩 ${fmt(res.remainingFreeAllowance)} 免扣額度。`);
       }
       $('bonusInsight').textContent = '💡 ' + tips.join(' ');
     }
 
     function updateResign() {
-      const months = Number($('tenureSelect').value);
-      $('unusedDaysInput').max = String(getStatutoryAnnualLeaveDays(months));
-      const validPay = $('salaryInput').validity.valid && $('unusedDaysInput').validity.valid;
       const pkg = calcResignPackage({
         monthlySalary: Number($('salaryInput').value) || 0,
-        tenureMonths: months,
+        tenureMonths: Number($('tenureSelect').value) || 0,
         unusedLeaveDays: Number($('unusedDaysInput').value) || 0,
         lastWorkDateIso: $('lastWorkDateInput').value
       });
-      $('outLeaveCash').textContent = validPay ? fmt(pkg.unusedLeaveCash) : '—';
-      $('outNoticeDays').textContent = pkg.noticeDays === 0 ? '法無明定' : `${pkg.noticeDays} 天前`;
-      $('outLatestDate').textContent = pkg.noticeDays === 0 ? '請核對約定' : (pkg.latestNoticeDateIso || '請選擇日期');
+      $('outLeaveCash').textContent = fmt(pkg.unusedLeaveCash);
+      $('outNoticeDays').textContent = pkg.noticeDays === 0 ? '0 天（無強制預告）' : `${pkg.noticeDays} 天前`;
+      $('outLatestDate').textContent = pkg.latestNoticeDateIso || '請選擇日期';
       $('outStatDays').textContent = `${pkg.statutoryLeaveDays} 天`;
-      $('outDailyWage').textContent = $('salaryInput').validity.valid ? fmt(pkg.dailyWage) : '—';
+      $('outDailyWage').textContent = fmt(pkg.dailyWage);
 
-      const notice = pkg.noticeDays === 0
-        ? '年資未滿 3 個月，法律未明定預告日數，請確認有無合理的事前約定。'
-        : pkg.latestNoticeDateIso
-          ? `最後在職日為 ${pkg.lastWorkDateIso}，預告期 ${pkg.noticeDays} 個日曆天，最晚應於 ${pkg.latestNoticeDateIso} 通知雇主。`
-          : '請選擇最後在職日以推算預告日期。';
-      const payout = validPay ? `本年度未休 ${pkg.unusedLeaveDays} 天，折現約 ${fmt(pkg.unusedLeaveCash)}。`
-        : `請填寫正常工時月薪及 0 至 ${pkg.statutoryLeaveDays} 天的本年度未休餘額。`;
-      $('resignInsight').textContent = '💡 ' + notice + ' ' + payout;
+      $('resignInsight').textContent = pkg.noticeDays === 0
+        ? `💡 年資未滿 3 個月，依法不需提前預告即可提離職；但建議仍保留書面交接紀錄並確認年終與特休結算。`
+        : `💡 若預計最後在職日為 ${pkg.lastWorkDateIso}，依法需提前 ${pkg.noticeDays} 日曆天（最晚於 ${pkg.latestNoticeDateIso} 當天）以書面（Email／公司系統）提出離職申請；剩餘 ${pkg.unusedLeaveDays} 天未休特休折現約 ${fmt(pkg.unusedLeaveCash)}。`;
     }
 
     $('tenureSelect').addEventListener('change', () => {
@@ -508,7 +467,6 @@
       updateResign();
     });
 
-    paymentYearInput.addEventListener('change', updateBonus);
     ['bonusInput', 'insuredInput', 'priorBonusInput'].forEach((id) => {
       $(id).addEventListener('input', updateBonus);
     });
