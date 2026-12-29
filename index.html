@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
   <title>2027 台灣年終獎金扣繳 5%・二代健保 2.11%＋離職特休折現與預告期計算機</title>
-  <meta name="description" content="免費純本機計算機：一秒試算 2026–2027 台灣年終獎金預扣 5% 所得稅（88,501 起扣）、超過投保金額 4 倍之 2.11% 二代健保補充保費，以及領完年終離職必算的特休未休折現金額與法定離職預告期最晚提報日。" />
+  <meta name="description" content="免費純本機計算機：一秒試算 2026–2027 台灣年終獎金預扣 5% 所得稅（90,501 起扣）、超過投保金額 4 倍之 2.11% 二代健保補充保費，以及領完年終離職必算的特休未休折現金額與法定離職預告期最晚提報日。" />
   <link rel="canonical" href="https://wei1212wei.github.io/tw-year-end-calc/" />
   <meta property="og:title" content="2027 台灣年終獎金扣繳 5%・二代健保＋離職特休折現計算機（免費免註冊）" />
   <meta property="og:description" content="輸入年終與投保級距一秒算實領！同場加映勞基法特休未休換現金＋最晚提離職日期反推，資料 100% 本機運算不上傳。" />
@@ -33,7 +33,7 @@
         "name": "年終獎金領多少會被預扣 5% 所得稅？會被沒收嗎？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "依台灣薪資所得扣繳規定，單次發放年終或三節獎金達 NT$88,501 以上，公司需先預扣 5% 所得稅；未達 NT$88,501 則免預扣。預扣的 5% 不會被沒收，隔年 5 月申報個人綜合所得稅時會計入已繳稅額多退少補。"
+          "text": "依台灣薪資所得扣繳規定，單次發放年終或三節獎金達 NT$90,501 以上，公司需先預扣 5% 所得稅；未達 NT$90,501 則免預扣。預扣的 5% 不會被沒收，隔年 5 月申報個人綜合所得稅時會計入已繳稅額多退少補。"
         }
       },
       {
@@ -257,7 +257,7 @@
       <p>領年終前先算清楚實際進帳多少！一次算完 5% 預扣稅、4 倍投保額二代健保差額，以及領完年終轉職必看的「特休換現金＋最晚提離職日」。</p>
       <div class="badges">
         <span class="badge">🔒 純本機計算・薪資絕不上傳</span>
-        <span class="badge">🧧 2026–2027 88,501 起扣標準</span>
+        <span class="badge">🧧 2026–2027 90,501 起扣標準</span>
         <span class="badge">🚪 勞基法特休與預告期自動反推</span>
         <a class="badge" href="https://weiwave3.gumroad.com/l/tw-2027-career-reset/LAUNCH25" target="_blank" rel="noopener" style="background:#fbbf24;color:#0f172a;border-color:#fde68a;text-decoration:none;">✨ 2027 台灣轉職／談薪 Word＋Excel 實戰包 ($3.75 / 約 NT$120) →</a>
       </div>
@@ -274,7 +274,7 @@
         <h2>1. 輸入本次年終與健保投保資料</h2>
         <label class="field" for="bonusInput">本次領取年終獎金金額（NT$）</label>
         <input type="number" id="bonusInput" min="0" step="1000" value="150000" />
-        <div class="hint">單次發放 ≥ NT$88,501 須預扣 5% 所得稅（明年 5 月報稅多退少補）。</div>
+        <div class="hint">單次發放 ≥ NT$90,501 須預扣 5% 所得稅（明年 5 月報稅多退少補）。</div>
 
         <label class="field" for="insuredInput">目前健保月投保金額（NT$）</label>
         <input type="number" id="insuredInput" min="0" step="100" value="45800" />
@@ -293,7 +293,7 @@
             <div class="v" id="outNetBonus">NT$142,357</div>
           </div>
           <div class="stat">
-            <div class="k">預扣 5% 所得稅（≥88,501 起扣）</div>
+            <div class="k">預扣 5% 所得稅（≥90,501 起扣）</div>
             <div class="v red" id="outTax">NT$7,500</div>
           </div>
           <div class="stat">
@@ -432,9 +432,9 @@
 
       const tips = [];
       if (res.withholdingTax > 0) {
-        tips.push(`本次年終已達 NT$88,501，依規定先預扣 5%（${fmt(res.withholdingTax)}），明年 5 月報稅可多退少補。`);
+        tips.push(`本次年終已達 NT$90,501，依規定先預扣 5%（${fmt(res.withholdingTax)}），明年 5 月報稅可多退少補。`);
       } else {
-        tips.push(`本次年終未達 NT$88,501 起扣點，免預扣 5% 所得稅（明年仍須併入年度薪資所得申報）。`);
+        tips.push(`本次年終未達 NT$90,501 起扣點，免預扣 5% 所得稅（明年仍須併入年度薪資所得申報）。`);
       }
       if (res.nhiFee > 0) {
         tips.push(`全年度累計獎金 ${fmt(res.cumulativeBonus)} 超過 4 倍投保額（${fmt(res.threshold4x)}），僅針對超出差額 ${fmt(res.taxableNhiBase)} 扣繳 2.11% 二代健保（${fmt(res.nhiFee)}），並非整筆扣繳。`);
